@@ -122,13 +122,15 @@ def main():
         text = record.get("text", "")
         uri = post["uri"]
         rkey = uri.split("/")[-1]
-        post_url = f"https://bsky.app/profile/{author.get('handle', TARGET_ACTOR)}/post/{rkey}"
+        handle = author.get("handle", TARGET_ACTOR)
+        display_name = author.get("displayName") or handle
+        post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
 
         is_repost = bool(item.get("reason"))
         title = (
-            f"🔁 {author.get('displayName') or author.get('handle')} のリポスト"
+            f"🔁 {display_name} (@{handle}) のリポスト"
             if is_repost
-            else f"🦋 {author.get('displayName') or TARGET_ACTOR}"
+            else f"{display_name} (@{handle})"
         )
 
         # 画像抽出
