@@ -120,11 +120,8 @@ def main():
         record = post.get("record", {})
         author = post.get("author", {})
         text = record.get("text", "")
-        uri = post["uri"]
-        rkey = uri.split("/")[-1]
         handle = author.get("handle", TARGET_ACTOR)
         display_name = author.get("displayName") or handle
-        post_url = f"https://bsky.app/profile/{handle}/post/{rkey}"
 
         is_repost = bool(item.get("reason"))
         title = (
@@ -145,16 +142,15 @@ def main():
 
         main_embed = {
             "title": title,
-            "url": post_url,
             "description": text if text else "（テキストなし）",
-            "color": 0x1185FE,
+            "color": 0x2B2D31,
         }
         if images:
             main_embed["image"] = {"url": images[0]}
 
         embeds = [main_embed]
         for extra_img in images[1:4]:
-            embeds.append({"url": post_url, "image": {"url": extra_img}})
+            embeds.append({"image": {"url": extra_img}})
 
         send_discord({"embeds": embeds})
         time.sleep(1.5)
