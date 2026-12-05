@@ -124,13 +124,11 @@ def main():
         display_name = author.get("displayName") or handle
 
         is_repost = bool(item.get("reason"))
-        header = (
-            f"🔁 **{display_name} (@{handle})** のリポスト"
+        author_name = (
+            f"🔁 {display_name} (@{handle}) のリポスト"
             if is_repost
-            else f"**{display_name} (@{handle})**"
+            else f"{display_name} (@{handle})"
         )
-        body_text = text if text else "（テキストなし）"
-        full_description = f"{header}\n{body_text}"
 
         # 画像抽出
         images = []
@@ -143,8 +141,11 @@ def main():
                 images = [img["fullsize"] for img in media.get("images", [])]
 
         main_embed = {
-            "description": full_description,
-            "color": 0x2B2D31,
+            "author": {
+                "name": author_name
+            },
+            "description": text if text else "（テキストなし）",
+            "color": 0x1185FE,
         }
         if images:
             main_embed["image"] = {"url": images[0]}
